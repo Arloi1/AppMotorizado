@@ -288,11 +288,6 @@
             color: #fff;
         }
 
-        .form-control.autofilled {
-            border-color: #10b981 !important;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
-        }
-
         .form-control::placeholder {
             color: #475569;
         }
@@ -306,24 +301,6 @@
             margin-bottom: 25px;
             animation: holoExpand 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             position: relative;
-        }
-
-        .ocr-banner {
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px dashed rgba(56, 189, 248, 0.45);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 20px;
-        }
-
-        .ocr-status-bar {
-            margin-top: 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            color: #38bdf8;
-            display: none;
-            align-items: center;
-            gap: 8px;
         }
 
         @keyframes holoExpand {
@@ -622,7 +599,7 @@
 
         <div class="quantum-card">
             <h2><i class="fas fa-fingerprint"></i> Registro de Gestión</h2>
-            <p>Selecciona el estado operativo de la visita e integra las evidencias fotográficas requeridas por el protocolo del sistema.</p>
+            <p>Selecciona el estado operativo de la visita y sube únicamente las evidencias fotográficas.</p>
 
             <div class="doc-holo-box">
                 <h5><i class="fas fa-database text-info"></i> Parámetros del Trámite Asignado</h5>
@@ -654,54 +631,9 @@
                     </select>
                 </div>
 
-                <!-- SECCIÓN ENTREGA DIRECTA -->
+                <!-- SECCIÓN ENTREGA DIRECTA (SOLO FOTOS) -->
                 <div id="seccion-directo" class="conditional-box" style="display: none;">
                     <h5 class="text-info mb-4" style="font-size: 0.95rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;"><i class="fas fa-check-double me-2"></i> PROTOCOLO: ENTREGA DIRECTA COMPLETADA</h5>
-
-                    <!-- ESCÁNER OCR AUTOMÁTICO DESDE FOTO DEL DNI -->
-                    <div class="ocr-banner">
-                        <label class="form-label-quantum mb-2"><i class="fas fa-id-card text-info"></i> Lectura Automática por Foto (DNI / Documento)</label>
-                        <small class="d-block mb-3" style="color: var(--text-muted);">Toma una foto nítida del DNI para autocompletar el N° de DNI y los nombres (luego puedes revisar o editar).</small>
-                        <div class="file-upload-wrapper">
-                            <div class="file-custom-btn">
-                                <span id="label_foto_dni_ocr">Tomar o subir foto del DNI para extraer datos...</span>
-                                <i class="fas fa-wand-magic-sparkles text-info"></i>
-                            </div>
-                            <input type="file" id="foto_dni_ocr" accept="image/*" capture="environment">
-                        </div>
-                        <div class="ocr-status-bar" id="ocr_status_bar">
-                            <i class="fas fa-spinner fa-spin"></i>
-                            <span id="ocr_status_text">Analizando imagen con OCR...</span>
-                        </div>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="recibido_por" class="form-label-quantum">Nombre de la Persona que Recibe</label>
-                        <input type="text" class="form-control" id="recibido_por" name="recibido_por" placeholder="Apellidos y Nombres completos">
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="parentesco" class="form-label-quantum">Vínculo o Parentesco</label>
-                            <select class="form-select" id="parentesco" name="parentesco">
-                                <option value="" selected disabled>Seleccione vínculo...</option>
-                                <option value="Titular">Titular</option>
-                                <option value="Familiar">Familiar</option>
-                                <option value="Compañero de trabajo">Compañero de trabajo</option>
-                                <option value="Vigilante / Recepción">Vigilante / Recepción</option>
-                                <option value="Otro">Otro</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="dni_receptor" class="form-label-quantum">N° de DNI / Identificación</label>
-                            <input type="text" class="form-control" id="dni_receptor" name="dni_receptor" maxlength="12" placeholder="Documento de identidad">
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="celular_receptor" class="form-label-quantum">Teléfono Móvil de Contacto</label>
-                        <input type="tel" class="form-control" id="celular_receptor" name="celular_receptor" placeholder="N° de celular">
-                    </div>
 
                     <div class="mb-3">
                         <label class="form-label-quantum"><i class="fas fa-camera text-success"></i> 1. Fachada del Inmueble</label>
@@ -758,7 +690,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN PREAVISO -->
+                <!-- SECCIÓN PREAVISO (SOLO FOTOS) -->
                 <div id="seccion-preaviso" class="conditional-box" style="display: none;">
                     <h5 class="text-warning mb-4" style="font-size: 0.95rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;"><i class="fas fa-exclamation-circle me-2"></i> PROTOCOLO: REGISTRO DE PREAVISO (AUSENTE)</h5>
                     <p style="font-size: 0.85rem; color: var(--text-muted);">El sistema programará automáticamente la habilitación de este documento para el ciclo operativo del día siguiente.</p>
@@ -816,14 +748,9 @@
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="observacion_preaviso" class="form-label-quantum">Observación de Campo</label>
-                        <textarea class="form-control" id="observacion_preaviso" name="observacion_preaviso" rows="2" placeholder="Ej. Inmueble cerrado, nadie atiende al llamado."></textarea>
-                    </div>
                 </div>
 
-                <!-- SECCIÓN BAJO PUERTA -->
+                <!-- SECCIÓN BAJO PUERTA (SOLO FOTOS) -->
                 <div id="seccion-bajo-puerta" class="conditional-box" style="display: none;">
                     <h5 class="text-info mb-4" style="font-size: 0.95rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;"><i class="fas fa-door-closed me-2"></i> PROTOCOLO: NOTIFICACIÓN BAJO PUERTA</h5>
                     <p style="font-size: 0.85rem; color: var(--text-muted);">Segunda visita aplicada. Se adjuntan las evidencias de cierre reglamentario.</p>
@@ -881,11 +808,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="mb-3">
-                        <label for="observacion_puerta" class="form-label-quantum">Descripción del Acceso</label>
-                        <textarea class="form-control" id="observacion_puerta" name="observacion_puerta" rows="2" placeholder="Ej. Puerta principal de madera, documento deslizado por la ranura inferior."></textarea>
-                    </div>
                 </div>
 
                 <button type="submit" id="btn-submit" class="btn-quantum-submit">
@@ -898,7 +820,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script>
         // Registro del Service Worker para PWA
         if ('serviceWorker' in navigator) {
@@ -924,145 +845,14 @@
             seccionPreaviso.style.display = 'none';
             seccionBajoPuerta.style.display = 'none';
 
-            const recibidoPorInput = document.getElementById('recibido_por');
-            const parentescoSelect = document.getElementById('parentesco');
-            if (recibidoPorInput) recibidoPorInput.removeAttribute('required');
-            if (parentescoSelect) parentescoSelect.removeAttribute('required');
-
             if (val === 'directo') {
                 seccionDirecto.style.display = 'block';
-                if (recibidoPorInput) recibidoPorInput.setAttribute('required', 'true');
-                if (parentescoSelect) parentescoSelect.setAttribute('required', 'true');
             } else if (val === 'preaviso') {
                 seccionPreaviso.style.display = 'block';
             } else if (val === 'bajo_puerta') {
                 seccionBajoPuerta.style.display = 'block';
             }
         });
-
-        // Prepara un canvas con alto contraste para mejorar la lectura OCR del DNI
-        function prepararImagenParaOCR(imgElement) {
-            const canvas = document.createElement('canvas');
-            const targetWidth = Math.min(1400, imgElement.width || 1200);
-            const scale = targetWidth / (imgElement.width || 1200);
-            canvas.width = targetWidth;
-            canvas.height = (imgElement.height || 800) * scale;
-
-            const ctx = canvas.getContext('2d');
-            ctx.filter = 'grayscale(100%) contrast(150%) brightness(105%)';
-            ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
-            return canvas;
-        }
-
-        // Extrae DNI (8 dígitos) y posibles nombres/apellidos del texto OCR
-        function parsearDatosDNI(rawText) {
-            const cleaned = rawText.replace(/\r/g, '\n');
-            const lineas = cleaned
-                .split('\n')
-                .map(l => l.trim())
-                .filter(l => l.length > 1);
-
-            // 1. Buscar número de DNI de 8 dígitos (evitando fechas de 8 dígitos tipo DDMMAAAA)
-            let dniEncontrado = '';
-            const coincidencias8 = cleaned.match(/\b\d{8}\b/g) || [];
-            for (const candidato of coincidencias8) {
-                const dia = parseInt(candidato.slice(0, 2), 10);
-                const mes = parseInt(candidato.slice(2, 4), 10);
-                const anio = parseInt(candidato.slice(4, 8), 10);
-                const esFecha = (dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12 && anio >= 1920 && anio <= 2030);
-                if (!esFecha) {
-                    dniEncontrado = candidato;
-                    break;
-                }
-            }
-
-            // 2. Buscar líneas con apellidos / nombres (en DNI peruano suelen venir en mayúsculas sin números)
-            const palabrasIgnorar = [
-                'PERU', 'REPUBLICA', 'REGISTRO', 'NACIONAL', 'IDENTIDAD', 'ESTADO', 'CIVIL',
-                'DOCUMENTO', 'NACIONAL', 'APELLIDOS', 'NOMBRES', 'PRIMER', 'SEGUNDO',
-                'FECHA', 'NACIMIENTO', 'EMISION', 'CADUCIDAD', 'SEXO', 'DONACION', 'ORGANOS',
-                'UBIGEO', 'DEPARTAMENTO', 'PROVINCIA', 'DISTRITO', 'DIRECCION'
-            ];
-
-            const candidatosNombre = [];
-            for (const linea of lineas) {
-                const upper = linea.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ\s]/g, ' ').replace(/\s+/g, ' ').trim();
-                if (upper.length < 3) continue;
-                const tieneRuido = palabrasIgnorar.some(p => upper.includes(p));
-                const partes = upper.split(' ').filter(p => p.length >= 2);
-                if (!tieneRuido && partes.length >= 1 && partes.length <= 4) {
-                    candidatosNombre.push(partes.join(' '));
-                }
-            }
-
-            const nombreSugerido = candidatosNombre.slice(0, 3).join(' ').trim();
-            return { dni: dniEncontrado, nombre: nombreSugerido };
-        }
-
-        const inputDniOcr = document.getElementById('foto_dni_ocr');
-        if (inputDniOcr) {
-            inputDniOcr.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const labelDni = document.getElementById('label_foto_dni_ocr');
-                const statusBar = document.getElementById('ocr_status_bar');
-                const statusText = document.getElementById('ocr_status_text');
-
-                if (labelDni) {
-                    labelDni.innerHTML = `<i class="fas fa-check text-success me-1"></i> DNI cargado: ${file.name.substring(0, 22)}`;
-                }
-                if (statusBar) statusBar.style.display = 'flex';
-                if (statusText) statusText.textContent = 'Leyendo texto del DNI...';
-
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const img = new Image();
-                    img.onload = async function() {
-                        try {
-                            const canvasOCR = prepararImagenParaOCR(img);
-                            const worker = await Tesseract.createWorker('spa');
-                            const { data } = await worker.recognize(canvasOCR);
-                            await worker.terminate();
-
-                            const { dni, nombre } = parsearDatosDNI(data.text || '');
-                            const dniInput = document.getElementById('dni_receptor');
-                            const nombreInput = document.getElementById('recibido_por');
-
-                            let detectados = [];
-                            if (dni && dniInput) {
-                                dniInput.value = dni;
-                                dniInput.classList.add('autofilled');
-                                detectados.push(`DNI: ${dni}`);
-                            }
-                            if (nombre && nombreInput && !nombreInput.value.trim()) {
-                                nombreInput.value = nombre;
-                                nombreInput.classList.add('autofilled');
-                                detectados.push(`Nombre: ${nombre}`);
-                            }
-
-                            if (statusText) {
-                                if (detectados.length > 0) {
-                                    statusBar.style.color = '#10b981';
-                                    statusText.innerHTML = `<i class="fas fa-check-circle"></i> Autocompletado (${detectados.join(' | ')}). Verifica los campos.`;
-                                } else {
-                                    statusBar.style.color = '#f59e0b';
-                                    statusText.innerHTML = `<i class="fas fa-exclamation-circle"></i> No se detectó texto claro. Ingresa los datos manualmente.`;
-                                }
-                            }
-                        } catch (err) {
-                            console.error('Error OCR:', err);
-                            if (statusText) {
-                                statusBar.style.color = '#f59e0b';
-                                statusText.textContent = 'No se pudo procesar el OCR automáticamente. Completa los campos manualmente.';
-                            }
-                        }
-                    };
-                    img.src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
 
         // Asistente IA Integrado para Fotos (Validación de Luz/Calidad + Compresión Automática)
         document.querySelectorAll('.foto-input').forEach(input => {
